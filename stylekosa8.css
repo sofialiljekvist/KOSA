@@ -1,0 +1,605 @@
+body{ /*Stylar body-elementet, bakgrundsbild, layout och typsnitt på hela webbplatsen*/
+  background-color: rgb(239, 237, 234);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1em;
+  padding-top: 50px; /*Gör så att man "trycker ner" Kroatien-bilden så att denna inte hamnar
+  "under/bakom" TopNav och GlobalNav som ligger fast i överkant*/ 
+}
+
+  
+.skip-to-main-content-link { /*Denna kod syftar till att göra länken som tar användaren till sidans huvudinnehåll synlig då den är i fokus. Vi lyckas få länken att fungera vid användning av endast tangentbord, men vi lyckas inte få länken att bli synlig.*/
+  position: absolute;
+  z-index: 4000;
+  margin-left:50%; 
+  padding: 15px;
+  background-color: black; 
+  color: white; 
+  top: 60px;
+  font-size: 1em;
+  opacity: 0;
+  
+}
+
+.skip-to-main-content-link a:focus {
+  opacity: 1;
+}
+
+
+.TopNav{ /*Stylear den översta navigationen (den med loggan och Min-sida) i mobilanpassningen*/
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: rgb(173, 201, 218);
+  position: fixed;
+  top: 0;
+  z-index: 2000;
+}
+ 
+.GlobalNav{ /*Stylear den globala navigationen (den med länkarna)*/
+  background-color: rgb(239, 237, 234);
+  width: 100%;
+  display: flex;
+  align-items: center;   
+  justify-content: center;
+  padding-bottom: 10px; /*Påverkar "höjden" på vår globala nav*/
+  padding-top: 10px;
+  gap: 13px; /* Skapar utrymme mellan knapparna */  
+  position: fixed;
+  top: 60px;
+  z-index: 1000;
+}
+    
+.GlobalNav a:active {
+  background-color: #F19C55; /* Feedback - gör så att länken blir orange när man klickar på den */
+}
+
+.NavList { /*Används för att styla länkarna i den Globala navigationen*/
+  display: flex;
+  align-items: center;   
+  justify-content: center;
+  text-decoration: none; /* Tar bort streck under länk*/
+  color: white;
+  background-color: rgb(200, 191, 177);
+  text-transform: uppercase;
+  padding: 20px 30px; 
+  border-radius: 15px; /* Styr hörnen på button */
+  font-size: 0.9em; 
+  width: 45px;
+  height: 35px;
+}
+  
+.TopList{
+  display: none;
+}
+.logo{ /*Anger egenskaper för loggan och ikonen för "min sida"*/
+  display: flex;
+  height: auto; 
+  width:120px; /*Styr storleken på Kosa-loggan*/
+  padding-left: 10px; /*Flyttar in loggan lite från vänsterkanten*/
+}
+
+.LastItem {
+  display: flex;
+  height: auto;
+  width: 20%; /*Styr storleken på Min-sida-ikonen*/
+  margin-left: auto;/*Används för att lägga "Mina Sidor" till höger*/
+}
+  
+.TopNav img:active {
+  opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dom */
+}
+
+h1{ /*Stylear texten */
+  font-size: 1.4em;
+  text-transform: uppercase;
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  color: rgb(250, 251, 241); /* Färg på texten, anpassa efter behov */
+  text-align: left;
+  z-index: 1; /* Gör så att h1 ligger över bilde*/
+  font-family: sans-serif;
+  white-space: pre-line;/*skapar ny rad mellan Kroatien och Boka din... i H1 */
+  line-height: 1.7; /*sätter mellanrummet mellan Kroatien och Boka din... i H1 */
+  padding: 5px;
+  border-radius: 10px;
+
+}
+  
+.imgText{ /*Styr placeringen av texten på Hero-bilden*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+  
+.hero{ /*Styr storleken och placeringen av hero_ny.img*/
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#MainContent{ /*Styr layouten för innehållet inom vårt main content?*/
+  flex: 1 0 auto;
+  padding-top: 100px; /*Flyttar ner kroatien-bilden nedanför den fasta top- och Globalnav.*/
+}
+  
+.booking{ /*Sätter grunden för bokningsformuläret <fieldset>*/
+  display: inline-grid; /*Gör så att grid:en blir så stor som grid:en är*/ 
+  align-items: center; /*Centrerar innehållet i bokningsformuläret tillsammans med justify-content: center*/
+  justify-content: center;
+  grid-gap:5px; /*Space mellan grid-rutorna*/
+  background-color: rgb(173, 201, 218);
+  width: 100%;
+  padding:5px; /*styr avståndet till ytterkant*/
+  padding-top: 12px;/*styr avståndet i överkant*/
+  margin-left: auto;
+  margin-top: 5px;/*styr avstånd mellan bokningsformulär och bilden*/
+  border-style: none;
+  flex: 1 0 auto;
+  grid-template-columns: 160px; /*Ställer in storleken (bredd) och antal på kolumnerna*/
+  grid-template-rows: 80px; /*Ställer in storleken (höjd) och antal på raderna*/
+  grid-auto-rows: 80px;
+  grid-auto-columns: 160px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.airport {
+  grid-row: 1; 
+  grid-column: 1;
+  border-radius: 4px;
+}
+  
+.package {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 16px;
+  border-radius: 4px;
+}
+  
+.travelers {
+  grid-row: 2;
+  grid-column: 1;
+  font-size: 16px;
+  border-radius: 4px;
+}
+  
+.children {
+  grid-row: 2;
+  grid-column: 2;
+  font-size: 16px;
+  border-radius: 4px;
+}
+    
+.DateDepature {
+  grid-row: 3;
+  grid-column:1;
+  font-size: 16px;
+  border-style: none;
+  border-radius: 4px;   
+}
+  
+.search {
+  grid-row: 4;
+  grid-column: 1 / -1;
+  font-size: 16px;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+}
+  
+  
+label{ /*Stylar alla etiketter till bokningsformuläret*/
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1em;
+  color: #5b666b;
+}
+   
+select,
+input{ /*stylar alla valbara fält i bokningsformuläret*/
+  text-indent: 1px; /*Drar in texten från ytterkanten*/
+  text-overflow: clip; /*Texten klipps av och anpassas efter omgivande element*/
+  width:160px;
+  height:50px;
+  border-radius: 10px;
+  background-color:rgb(239, 237, 234);
+  font-family : 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+  font-size: 1em;
+  border-style: none;
+} 
+  
+.button{ /*Stylear SÖK RESA-knappen på sidan*/
+  width: 325px;
+  background-color:#F19C55;
+  color:black;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  border-radius: 100px;
+  border-style: none;
+}
+
+.button:active {
+  background-color: rgb(239, 237, 234); /* Feedback - gör så att länken blir beige när man klickar på den */
+}
+
+  
+h2{
+  padding: 30px;
+  font-weight: normal;
+  text-transform: uppercase;
+  font-size: 1.2em;
+  text-align: center;
+  color: #5b666b;
+}
+
+.paket-1,
+.paket-2,
+.paket-3,
+.paket-4 {
+  margin-top:8px;
+  background-color:white;
+  padding-bottom: 30px;
+}
+
+.ImagePaket{ /*bilderna till paketen*/
+  width: 100%;
+  height: 100%;
+  padding-bottom:5px; 
+}
+h3{
+  padding-left: 20px;
+  font-size: 1em;
+}
+.pris{ /*stylar priset i paketen*/
+  font-weight: bold;
+  padding-left:20px;
+}
+
+  
+.ButtonTwo{ /*Stylear Läs mer-knappen på sidan*/
+  width: 135px; /*Styr bredden på knappen */
+  background-color:#F19C55;
+  color:black;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  border-radius: 100px;
+  border-style: none;
+  margin-left: 50%;
+}
+
+.ButtonTwo:active {
+  background-color: rgb(173, 201, 218); /* Feedback - gör så att länken blir orange när man klickar på den */
+}
+
+.footer{
+  background-color: rgb(200, 191, 177);
+  width: 100%;
+  height: 400px;
+  text-decoration: none;
+  padding:5px;
+  margin-top: 5px;
+}
+.GridFooter{
+  display: inline-grid;
+  grid-gap: 7px;
+  grid-template-columns: 140px 140px; /*Ställer in storlken på kolumnerna*/
+  grid-template-rows: 40px 40px; /*Ställer in storlken på raderna*/
+  grid-auto-rows: 40px 40px;
+  grid-auto-columns: 140px 140px; 
+  flex: 1 0 auto;
+  list-style: none;
+  text-decoration: none;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  padding-left:5px;
+  padding-right: 5px; 
+}
+
+.GridFooter a:active {
+  color: #ffffff; /* Feedback - gör så att länken blir orange när man klickar på den */
+}
+.VisitUs {
+  grid-row: 1; 
+  grid-column: 1;
+}
+.AboutUs {
+  grid-row: 1; 
+  grid-column: 2;
+}
+.ContactUs {
+  grid-row: 2; 
+  grid-column: 1;
+}
+.work {
+  grid-row: 2; 
+  grid-column: 2;
+}  
+.CustomerService {
+  grid-row: 3; 
+  grid-column: 1;
+}
+.CancelTrip {
+  grid-row: 3; 
+  grid-column: 2;
+}
+.policy {
+  grid-row: 4; 
+  grid-column: 1;
+} 
+.cookie {
+  grid-row: 4; 
+  grid-column: 2;
+}
+a{
+  text-decoration:none; /*tar bort strecket under länkarna till undersidorna i footern*/
+  color:#5b666b;      /*stylar färgen på länkarna till undersidorna i footern*/
+} 
+#vyer{ /*Stylar slogan */
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  text-align:center;
+  justify-content:center;
+  color:#5b666b;
+  padding-top: 40px;
+}
+.SocialMedia{ /*Stylar behållaren som innehåller Instagram och Facebook-ikonerna */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 30px;
+}
+.footerimage { /*Stylar ikonerna med Instagram och Facebook som ligger i footern */
+  display: flex;
+  height: auto; 
+  width: 40px;
+  border-radius:20px;
+  padding: 15px;
+  margin: 0;
+}
+
+.SocialMedia a:active {
+  opacity: 0.2;
+}
+
+
+/*MEDIA QUERYS*/
+
+
+@media screen and (min-width: 480px){
+    .LastItem{    /*Justerar storleken på Min-sida-ikonen*/
+        width: 20%;
+    }
+}
+
+@media screen and (min-width: 640px) {
+  h1{
+    font-size:1.89em;
+  }
+  h2{
+    font-size:1.6em;
+  }
+
+  h3{
+    font-size:1.3em;
+  }
+
+    .paketresor { /*Sätter grundinställningarna för div:en som innehåller alla olika paket*/
+        display: inline-grid;
+        grid-gap: 20px;
+        grid-template-rows: 500px 500px ;
+        grid-template-columns: 300px 300px ;
+    }
+    
+    [class^='paket']{ /*Anropar alla classer som innehåller "paket" och ger dom dessa egenskaper*/
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        font-size: 1em;
+        color: #333;
+    }
+
+    .footerimage{    /*Justerar storleken på Instagram och Facebook-ikonen*/
+        max-width: 80%;
+    }
+  
+    LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+      width: 40%;
+  }
+}
+
+@media screen and (min-width: 750px){
+  .GlobalNav, .NavList { /*Tar bort den globala nav:en då vi vill att den ska hopa upp i top-nav:en istället*/
+    display:none;
+  }
+  .TopNav{ /*Stylear den översta navigationen i mobilanpassningen*/
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    background-color: rgb(239, 237, 234); 
+    }
+    
+    .TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+        display: flex;
+        align-items: center;   
+        justify-content: space-between;
+        text-decoration: none; /* Tar bort streck under länk*/
+        color: #5b666b;
+        text-transform: uppercase;
+        font-size: 1em; 
+        width: 350px;
+        height: 80px;
+    }   
+    
+    .TopNav a:active{
+      color: #F19C55;
+    }
+
+    .logo {    /*Justerar storleken på loggan-ikonen*/
+        width: 190px; /*Gör loggan 190px istället för 120px som grundkoden säger*/
+        padding-left: 20px; /*Skjuter in loggan lite från vänster*/
+    }    
+
+
+    .footer{
+      margin-top: 40px;
+    }
+    
+      .LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+        width: 50%;
+    }
+}
+
+@media screen and (min-width: 1200px){ /*Skapar hover-effekter på länkarna vid 1200px och uppåt. 1200px = för att fånga upp de mindre skärmarna*/
+
+    .TopNav a:hover { /*  Hover effekt länkarna i navigationen */
+      color:rgb(173, 201, 218);
+    }
+
+    .TopNav a:active{
+      color: #F19C55;
+    }
+
+    .TopNav img:hover {
+      opacity: 0.4; /* Feedback - gör så att Min sida och loggon blir ljusare när man hovrar över dem */
+    }
+
+    .TopNav img:active {
+      opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dem */
+    }
+
+    .button:hover{ /*Skapar hover effekt på Sök-resa-knappen*/
+      background-color: #e2b38d;
+    }
+    .button:active {
+      background-color: rgb(239, 237, 234); /* Feedback - gör så att länken blir beige när man klickar på den */
+    }
+
+
+    .ButtonTwo:hover { /*Skapar hover effekt på Läs-mer-knappen*/
+      background-color: #e2b38d; /* Feedback - gör så att länken blir orange när man hovrar över den */
+    }
+    .ButtonTwo:active {
+      background-color: rgb(173, 201, 218); /* Feedback - gör så att länken blir orange när man klickar på den */
+    }
+
+
+    .GridFooter a:hover {
+      color: #ffffff; /* Feedback - Skapar hover effekt på länkarna i footern */
+    }
+    .GridFooter a:active {
+      color: rgb(239, 237, 234); /* Feedback - gör så att länken blir orange när man klickar på den */
+    }
+    
+    .SocialMedia a:hover {
+      opacity: 0.4;
+    }
+    .SocialMedia a:active {
+      opacity: 0.2;
+    }
+
+}
+
+@media screen and (min-width: 1350px){
+    
+  h1{
+    font-size:3.5em;
+  }
+  h2{
+    padding: 60px;
+    font-size: 2.1em;
+  }
+  h3{
+    font-size:1.4em;
+  }
+    .booking{ /*Ändrar bokningsdelen från en grid till en flex så att allt hamnar på en och samma rad*/
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px; /*styr avståndet till ytterkant*/
+        padding-top: 20px;/*styr avståndet i överkant */
+    }
+    .airport, /*Ändrar storleken på alla bokningsfält */
+    .package,
+    .travelers,
+    .children,
+    .DateDepature,
+    .search{
+        width: 240px;
+        height: 80px;
+    }
+
+    .button{ /*Stylear om SÖK RESA-knappen*/
+        width: 250px;
+        margin-top: 11px;
+    }   
+
+  .paketresor { /* Gör att paketen går från att vara 2 på rad till att bli fyra på rad.*/
+    display: inline-grid; 
+    grid-template-columns: 300px 300px 300px 300px; /*Gör så att det blir 4 st kolumner*/
+    height: 500px; /*Styr höjden på själva div:en som innehåller alla paket*/
+    padding-bottom: 50px;
+  }
+
+  [class^='paket']{ /*Anropar alla classer som innehåller "paket" och ger dom dessa egenskaper*/
+    display: grid;
+    align-items: center; 
+    justify-content: center;
+  }
+  .footer{
+    height: 350px;
+  }
+  .GridFooter{ /*Lägger länkarna i footern på rad istället för i sin tidigare grid*/
+    display: flex;
+    flex: 1 0 auto;
+    align-items:center;
+    justify-content:center;
+    padding: 30px;
+  }
+
+  footer a {
+    padding: 25px; /*Skapar mellanrum mellan länkarna i footern*/
+    font-size: 1.2em; 
+  }
+  .SocialMedia a{
+    padding: 5px;
+  }
+
+  .footerimage{
+    width: 75px;
+  }
+
+  #vyer{ /*Skapar mellanrum mellan slogan och footern*/
+    padding-top: 20px;
+    font-size: 1.4em;
+  }
+
+  .TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+    font-size: 1.4em; 
+ 
+  }   
+
+  .LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+    width: 25%;
+  }
+
+}
+     
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

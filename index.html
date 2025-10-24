@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOSA - Boka din resa till Kroatien idag</title>
+    <link rel="stylesheet" href="stylekosa8.css">
+</head>
+
+<body>
+
+    <a href="#MainContent" class="skip-to-main-content-link">Till innehållet</a>
+
+<header>
+   <div class="TopNav"> 
+        <a href="index.html"> <img class="logo" src="logo.png" alt="Företagets logga"></a>
+        <a href="paket.html" class="TopList">Våra resor</a>
+        <a href="madde.html" class="TopList">Inför resan</a>
+        <a href="sofia.html" class="TopList">Om Kroatien</a>
+        <a href="estelle.html"> <img class="LastItem" src="person2.png" alt="Symbol av en person"></a>
+       
+   </div>
+    <nav class="GlobalNav">    
+            <a href="paket.html" class="NavList">Våra resor</a>
+            <a href="madde.html" class="NavList">Inför resan</a>
+            <a href="sofia.html" class="NavList">Om Kroatien</a>
+    </nav>
+
+</header>
+<div id="MainContent"> <!-- Används för att kunna lägga footern på rätt plats-->
+   <div class="imgText"> 
+    <img class="hero" src="hero_ny.jpg" alt="bild på strand i Kroatien">    
+     <h1>Res med oss till Kroatien 
+        Boka din paketresa idag</h1> 
+   </div>
+   
+    <fieldset class="booking">
+        
+       <div class="airport">
+        <label for="select">Välj din flygplats</label>
+            <select id="select" name="select">
+                <option>Alla flygplatser</option> 
+                <option>Stockholm</option> 
+                <option>Göteborg</option>
+                <option>Malmö</option>
+                <option>Umeå</option>
+                <option>Köpenhamn</option>
+            </select>
+        </div>      
+        
+        <div class="package">
+            <label for="select">Välj paketresa</label>
+                <select id="choose" name="select">
+                    <option>Alla resmål</option> 
+                    <option>Vinprovningar i Istrien, 7 dgr</option> 
+                    <option>Cykla i Učka, 9 dgr</option>
+                    <option>Vandra i Mosor, 6 dagar</option>
+                    <option>Yoga i Velebit, 12 dgr</option>
+                </select>
+        </div>
+                
+            
+        <div class="travelers">
+            <label for="number">Antal resenärer</label>
+                <select id="number" name="number">
+                    <option>--</option> 
+                    <option>1</option> 
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option> 
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                </select>
+        </div>
+
+        <div class="children">      
+        <label for="number">Varav barn (0-12 år)</label>
+                <select id="antalbarn" name="number">
+                    <option>--</option> 
+                    <option>0</option> 
+                    <option>1</option> 
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option> 
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                </select>
+            </div>  
+
+        <div class="DateDepature">
+            <label for="date">Datum avresa</label>
+            <input id="date" type="date" name="date"/>
+        </div>
+        
+        <div class="search">
+            <form action="#"> <!--här ska egentligen länk fyllas i (för JavaScript) så när man trycker på sök kommer man till sökresultatet-->
+                <input class="button" type="submit" name="sök" value="SÖK RESA">
+            </form>
+            </div>
+    </fieldset>
+
+    <h2> Våra paketresor </h2> 
+    <div class="paketresor">
+        <section class="paket-1">
+            <img class="ImagePaket" src="vin.jpg" alt="bild på vingård">
+            <h3>Vingård i Istrien, 7 dgr</h3>
+            <ul> 
+               <li> Flyg och transfer t/r </li>
+               <li> Boende 6 nätter på vingård </li>
+               <li> Helpension</li>
+               <li> Vinprovning på 3 olika vingårdar</li>
+            </ul> 
+            <p class="pris">Från 17990:-/person</p>
+            <form action="#"> 
+                <input class="ButtonTwo" type="submit" name="boka" value="Läs mer">
+            </form>
+        </section>
+
+        <section class="paket-2">
+            <img class="ImagePaket" src="cykel.jpg" alt="bild på person som cyklar i Kroatien">
+            <h3>Cykla i Učka, 9 dgr</h3>
+            <ul> 
+               <li> Flyg och transfer t/r </li>
+               <li> Boende 8 nätter på lyxig herrgård </li>
+               <li> Halvpension</li>
+               <li> Cykelutflykter</li>
+            </ul> 
+            <p class="pris">Från 15490:-/person</p>
+
+            <form action="#"> 
+                <input class="ButtonTwo" type="submit" name="boka" value="Läs mer">
+            </form>
+        </section>
+
+        <section class="paket-3">
+            <img class="ImagePaket" src="vandra_redigerad.jpg" alt="bild på person som vandrar i bergen i Kroatien">
+            <h3>Vandra i Mosor, 6 dagar</h3>
+            
+            <ul> 
+               <li> Flyg och transfer t/r </li>
+               <li> Boende 4 nätter på 4-stjärnigt hotell </li>
+               <li> Halvpension</li>
+               <li> Sova under bar himmel en natt</li>
+            </ul>
+            <p class="pris">Från 10990:-/person</p> 
+            <form action="#"> 
+                <input class="ButtonTwo" type="submit" name="boka" value="Läs mer">
+            </form>
+        </section>
+
+        <section class="paket-4">
+            <img class="ImagePaket" src="yoga3.jpg" alt="bild på personer som yogar i Kroatien">
+            <h3>Yoga i Velebit, 12 dgr</h3>
+            <ul> 
+               <li> Flyg och transfer t/r </li>
+               <li> Boende på resort i 11 nätter </li>
+               <li> Helpension</li>
+               <li> Yoga med instruktör 5 timmar/dag</li>
+            </ul> 
+            <p class="pris">Från 27990:-/person</p>
+            <form action="#"> 
+                <input class="ButtonTwo" type="submit" name="boka" value="Läs mer">
+            </form>
+        </section> 
+    </div>
+</div>
+    <footer class="footer">
+    
+        <ul class="GridFooter">
+            <li><a href="https://www.google.com/maps/place/Drottninggatan,+Stockholm/@59.3349583,18.0590356,18z/data=!4m15!1m8!3m7!1s0x465f9d671678d6b5:0x36db426378426473!2sDrottninggatan,+Stockholm!3b1!8m2!3d59.3349569!4d18.0603231!16s%2Fm%2F02pxvmq!3m5!1s0x465f9d671678d6b5:0x36db426378426473!8m2!3d59.3349569!4d18.0603231!16s%2Fm%2F02pxvmq?entry=ttu" class="VisitUs">Besök oss</a></li> 
+            <li><a href="" class="AboutUs">Om oss</a></li>
+            <li><a href="" class="ContactUs">Kontakta oss</a></li>
+            <li><a href="" class="work">Jobba hos oss</a></li>
+            <li><a href="" class="CustomerService">Kundservice</a></li>
+            <li><a href="" class="CancelTrip">Avbokningsvillkor</a></li>
+            <li><a href="" class="policy">Integritetspolicy</a></li>
+            <li><a href="" class="cookies">Cookies</a></li>
+            
+        </ul>
+
+
+    
+      
+       <div class="SocialMedia">    
+         <a href="www.instagram.com"> <img class="footerimage" src="insta.jpg" alt="symobl för instagram"></a>
+         <a href="www.facebook.com"> <img class="footerimage" src="facebook2.jpeg" alt="symbol för facebook"></a>
+       </div>
+       
+   
+ <p id="vyer"> KOSA - Mot vida vyer </p>
+        
+    </footer>
+</body>
+</html>

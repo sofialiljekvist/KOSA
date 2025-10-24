@@ -1,0 +1,790 @@
+body{ /*Stylar body-elementet, bakgrundsbild, layout och typsnitt på hela webbplatsen*/
+    background-color: rgb(239, 237, 234);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1em;
+    padding-top: 50px; /*Gör så att man "trycker ner" Kroatien-bilden så att denna inte hamnar
+    "under/bakom" TopNav och GlobalNav som ligger fast i överkant*/ 
+  }
+  
+    
+  .skip-to-main-content-link { /*Denna kod syftar till att göra länken som tar användaren till sidans huvudinnehåll synlig då den är i fokus. Vi lyckas få länken att fungera vid användning av endast tangentbord, men vi lyckas inte få länken att bli synlig.*/
+    position: absolute;
+    z-index: 4000;
+    margin-left:50%; 
+    padding: 15px;
+    background-color: black; 
+    color: white; 
+    top: 60px;
+    font-size: 1em;
+    opacity: 0;
+    
+  }
+  
+  .skip-to-main-content-link a:focus {
+    opacity: 1;
+  }
+  
+  
+  .TopNav{ /*Stylear den översta navigationen (den med loggan och Min-sida) i mobilanpassningen*/
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: rgb(173, 201, 218);
+    position: fixed;
+    top: 0;
+    z-index: 2000;
+  }
+   
+  .GlobalNav{ /*Stylear den globala navigationen (den med länkarna)*/
+    background-color: rgb(239, 237, 234);
+    width: 100%;
+    display: flex;
+    align-items: center;   
+    justify-content: center;
+    padding-bottom: 10px; /*Påverkar "höjden" på vår globala nav*/
+    padding-top: 10px;
+    gap: 13px; /* Skapar utrymme mellan knapparna */  
+    position: fixed;
+    top: 60px;
+    z-index: 1000;
+  }
+      
+  .GlobalNav a:active {
+    background-color: #F19C55; /* Feedback - gör så att länken blir orange när man klickar på den */
+  }
+  
+  .NavList { /*Används för att styla länkarna i den Globala navigationen*/
+    display: flex;
+    align-items: center;   
+    justify-content: center;
+    text-decoration: none; /* Tar bort streck under länk*/
+    color: white;
+    background-color: rgb(200, 191, 177);
+    text-transform: uppercase;
+    padding: 20px 30px; 
+    border-radius: 15px; /* Styr hörnen på button */
+    font-size: 0.9em; 
+    width: 45px;
+    height: 35px;
+  }
+    
+  .TopList{
+    display: none;
+  }
+  .logo{ /*Anger egenskaper för loggan och ikonen för "min sida"*/
+    display: flex;
+    height: auto; 
+    width:120px; /*Styr storleken på Kosa-loggan*/
+    padding-left: 10px; /*Flyttar in loggan lite från vänsterkanten*/
+  }
+  
+  .LastItem {
+    display: flex;
+    height: auto;
+    width: 20%; /*Styr storleken på Min-sida-ikonen*/
+    margin-left: auto;/*Används för att lägga "Mina Sidor" till höger*/
+  }
+    
+  .TopNav img:active {
+    opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dom */
+  }
+  
+  h1{ /*Stylear texten */
+    font-size: 1.4em;
+    text-transform: uppercase;
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    color: rgb(250, 251, 241); /* Färg på texten, anpassa efter behov */
+    text-align: left;
+    z-index: 1; /* Gör så att h1 ligger över bilde*/
+    font-family: sans-serif;
+    white-space: pre-line;/*skapar ny rad mellan Kroatien och Boka din... i H1 */
+    line-height: 1.7; /*sätter mellanrummet mellan Kroatien och Boka din... i H1 */
+    padding: 5px;
+    border-radius: 10px;
+  
+  }
+    
+  .imgText{ /*Styr placeringen av texten på Hero-bilden*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+    
+  .hero{ /*Styr storleken och placeringen av hero_ny.img*/
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  #MainContent{ /*Styr layouten för innehållet inom vårt main content?*/
+    flex: 1 0 auto;
+    padding-top: 100px; /*Flyttar ner kroatien-bilden nedanför den fasta top- och Globalnav.*/
+  }
+    
+
+
+  /*MADDES UNIKA CSS ------ Hör till Sök fråga- fältet*/
+
+
+
+  .sok-ikon { /*CLASS*/
+    position: absolute;
+    top: 50%; /*Gör så att sökikonen hamnar i mitten på den vertikala axeln*/
+    right: 10px; /* skjuter in sökikonen från höger sida */
+    transform: translateY(-50%); /*Gör så att sökikonen hamnar i mitten på den vertikala axeln*/
+    height: 20px; /*Bestämmer höjd på sök-ikonen*/
+    width: 20px; /*Bestämmer bredden på sök-ikonen*/
+    margin-right: 10px;
+  }
+
+
+  .sok-ruta { /*CLASS*/
+    display: flex;
+    margin-left: 10px; /*Skapar lite utrymme på sidan av sökrutan*/
+    margin-right: 10px; /*Skapar lite utrymme på sidan av sökrutan*/
+    max-width: none; /* Tar bort max-width*/
+    position: relative;
+    flex-grow: 1; /*Tillåter Sökrutan att växa*/
+    font-size: 1em;
+    background-color: rgb(173, 201, 218);
+    border-style: none; 
+    border-radius: 20px; 
+    padding: 5px; /*Styr storleken på själva sökfältet*/
+    margin-bottom: 50px; /*Skapar ett mellanrum ner till nästa del/innehåll av sidan*/
+
+   
+}
+
+
+#search { /*ID*/
+  flex-grow: 1; /*Tillåter Sökrutan att växa*/
+  background-color: rgb(173, 201, 218);
+  color: #1c3037; 
+  font-size: 1em;
+  padding-left: 20px; /*Skapar mellanrum mellan Placeholder-text och sökrutans vänster kant, skapar också mellanrum mellan det besökaren skriver och vänsterkanten på sökrutan*/
+
+}
+
+
+.sok-fraga{ /*Div:en som innehåller <h2>-taggen med frågan till sökfältet*/
+  display: flex;
+  background-color: rgb(239, 237, 234);
+  justify-content: center;
+  margin-top: 10px;  /*Skjuter ner "HUR KAN VI HJÄLPA DIG IDAG?" så att den inte hamnar "under" navigationen.*/
+
+}
+
+
+.sok-fraga h2{ /*För att kunna styla <h2>-taggen som hör till sökfältet*/
+  font-size: 1em;
+  text-transform: uppercase;
+  color: #5b666b;
+
+}
+
+::placeholder{ /*Används för att kunna styla texten på placeholder i Sökrutan*/
+  color: #333;
+
+}
+
+
+
+/*MADDES UNIKA CSS ------- Hör till FAQ*/
+
+label { 
+    display: block; 
+    cursor: pointer; 
+    font-size: 1em;
+    text-transform: uppercase;
+    color: #5b666b;
+
+}
+
+
+.pil { /*CLASS -- Stylar pilen neråt vid "vanliga frågor och svar"*/
+    height: 20px; /*Bestämmer höjd på sök-ikonen*/
+    width: 20px; /*Bestämmer bredden på sök-ikonen*/
+    margin-left: 11px; /*Bestämmer mellanrumet mellan texten och ikonen*/
+  }
+
+
+.questions{ /*Del av label som stylar texten med "Vanliga frågor och svar"*/
+    display: flex;
+    font-size: 1.2em;
+    margin-top: 20px;
+    justify-content: center; 
+    margin-bottom: 20px; /*Skapar ett mellanrum mellan dropdown-menyn och tillhörande frågor som fälls ut*/
+    background-color: rgb(200, 191, 177);
+    padding: 40px;
+   
+  }
+
+#faq { /*ID* -------- Säger att denna delen inte ska synas per default*/
+    display: none; 
+} 
+
+.dropdown { /*Stylar själva dropdown-menyn*/
+    display: none; /*Display är none tills det att man trycker på faq*/
+    width: 100%;
+    background-color: #f9f9f9; 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    border-radius: 10px;
+
+} 
+
+#faq:checked + .dropdown{ 
+    display: block;
+} 
+
+.dropdown a {  /*Stylar länkarna (frågorna) under själva dropdown-menyn*/
+    display: block;
+    padding: 10px 5px 5px 5px; /*Skapar mellanrummet mellan de olika frågorna/länkarna, i detta fall är det lite större mellanrum i toppen*/
+    text-decoration: none;
+    color: #333; 
+
+} 
+
+
+
+
+/*Hör till mina Good-to-know- rutor...*/
+
+.goodtoknow-container{
+    margin-bottom: 50px; /*Skapar ett mellanrum från GTK-delen till till footern*/ 
+}
+
+  .goodtoknow-1 h3,
+  .goodtoknow-2 h3,
+  .goodtoknow-3 h3,
+  .goodtoknow-4 h3 {
+    margin-top: 50px;
+    background-color:rgb(239, 237, 234);
+    padding-bottom: 5px;
+    border-radius: 20px; 
+    font-size: 0.9em;
+    font-family: sans-serif; 
+    text-transform: uppercase;
+    color: #5b666b;
+    
+  }
+
+
+  .ImageGTK{ /*Stylar bilderna till GoodToKnow - boxarna. */
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2); 
+    
+  }
+
+
+
+
+  /*MADDES MEDIA QUERYS*/
+
+
+  @media screen and (min-width: 320px) { /*På de allra minsta skärmarna ska FAQ-frågorna inte ha pil år sidan samt ha lite mindre font*/
+
+    .pil-sidan{
+      display: none;
+    }
+
+    .dropdown a {  /*Stylar länkarna (frågorna) under själva dropdown-menyn*/
+      padding: 15px 15px 15px 15px; /*Skapar större mellanrum mellan de olika frågorna/länkarna på den mindre skärmen*/
+
+    }
+
+    .dropdown a:active {
+      background-color: #F19C55; /* Feedback - gör så att länken blir orange när man klickar på den */
+    }
+
+    .questions{
+      font-size: 0.8em; /*Ändrar storleken på FAQ-rubriken för att inte hamna på två rader. */ 
+    }
+
+    .goodtoknow-container a:active { /*Gör så att det blir en opacitetseffekt när man klickar på GTK-bilden*/
+      opacity: 0.4;
+    }
+
+  }
+
+
+  @media screen and (min-width: 370px) { /*Gör vissa justeringar från den allra minsta telefonskärmen. Stylar länkarna (frågorna) under själva dropdown-menyn*/
+
+      .goodtoknow-container { /*Sätter grundinställningarna för goodtoknow - att den ska vara 2 på rad när skärmen blir minst 370px..*/
+          display: inline-grid;
+          grid-gap: 15px; /*Skapar ett mellanrum mellan GTK-rutorna på den horisontella linjen*/ 
+          row-gap: 30px; /*Skapar ett mellanrum mellan GTK-rutorna på den vertikala linjen*/ 
+          grid-template-rows: 160px 160px; /*Styr storleken på GTK-lådorna och säger att det ska vara 2 i rad.*/ 
+          grid-template-columns: 160px 160px;
+          margin-bottom: 70px; /*Skapar ett mellanrum till footern*/ 
+          margin-top: 40px; /*Skapar ett mellanrum mellan Vanliga frågor och svar och GTK-boxarna*/ 
+    
+      }
+      [class^='goodtoknow']{ /*Anropar alla classer som innehåller "goodtoknow" och ger dom dessa egenskaper*/
+          display: grid;
+          align-items: center;
+          justify-content: center;
+          font-size: 1em;
+          color: #333;
+     
+      }
+
+      .goodtoknow-container a:active { /*Gör så att det blir en opacitetseffekt när man klickar på GTK-bilden*/
+        opacity: 0.4;
+      }
+      .questions{
+        font-size: 1em; /*Ändrar storleken på FAQ-rubriken. */ 
+      }
+
+    }
+
+
+
+
+        @media screen and (min-width: 750px) { /*Representerar surfplattor i storlek*/ /*Gör så att dropdown-menyn med FAQ stannar på 800px storlek efter 750px stor skärm och att FAQ centreras*/
+
+          .goodtoknow-container { /*Sätter inställningarna för goodtoknow - att de ska bli större när skärmen blir minst 750px..*/
+            display: inline-grid;
+            grid-gap: 15px; /*Skapar ett mellanrum mellan GTK-rutorna på den horisontella linjen*/ 
+            row-gap: 5px; /*Skapar ett mellanrum mellan GTK-rutorna på den vertikala linjen*/ 
+            grid-template-rows: 300px 300px; /*Styr storleken på GTK-lådorna och säger att det ska vara 2 i rad.*/ 
+            grid-template-columns: 300px 300px;
+            margin-bottom: 20px; /*Skapar ett mellanrum till footern*/ 
+            margin-top: 20px; /*Skapar ett mellanrum mellan Vanliga frågor och svar och GTK-boxarna*/ 
+      
+        }
+        [class^='goodtoknow']{ /*Anropar alla classer som innehåller "goodtoknow" och ger dom dessa egenskaper*/
+            display: grid;
+            align-items: center;
+            justify-content: center;       
+  
+        }
+
+        .pil-sidan { /*CLASS -- Gör så att pilarna (sida) kommer fram efter 750px på respektive fråga under "vanliga frågor och svar"*/
+          display: flex;
+          top: 50%; /*Gör så att sökikonen hamnar i mitten på den vertikala axeln*/
+          transform: translateY(-50%); /*Gör så att sökikonen hamnar i mitten på den vertikala axeln*/
+          height: 20px; /*Bestämmer höjd på sök-ikonen*/
+          width: 20px; /*Bestämmer bredden på sök-ikonen*/
+          margin-left: 95%;/*Används för att lägga "pil sidan-ikonen" 95% till höger*/
+
+      }
+
+          .dropdown { /*Stylar själva dropdown-menyn*/
+            display: none; /*Display är none tills det att man trycker på faq*/
+            align-items: center; 
+            justify-content: center;
+            width: 700px;
+            margin-left: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+            margin-right: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+        } 
+
+
+        .questions { /* Gör så att FAQ-delen blir 550px bred vid 750px skärm och får rundade hörn.*/
+          align-items: center; 
+          justify-content: center;
+          width: 550px;
+          margin-left: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+          margin-right: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+          border-radius: 20px;
+      }
+
+      .sok-fraga h2{ /*För att kunna styla <h2>-taggen som hör till sökfältet*/
+        font-size: 1.3em;
+
+        }
+
+        .dropdown a {  /*Stylar länkarna (frågorna) under själva dropdown-menyn*/
+          padding: 10px 5px 5px 5px; 
+        }
+
+        .goodtoknow-container a:active { /*Gör så att det blir en opacitetseffekt när man klickar på GTK-bilden*/
+          opacity: 0.2;
+        }
+        .questions{
+          font-size: 1.2em; /*Ändrar storleken på FAQ-rubriken. */ 
+        }
+
+      }
+
+
+
+
+        @media screen and (min-width: 1300px) { /*Representerar en "normal bildskärm" i storlek*/
+
+         
+        .goodtoknow-container { /* Gör att GTK-rutorna går från att vara 2 på rad till att bli fyra på rad.*/
+          display: inline-grid; 
+          grid-template-columns: 300px 300px 300px 300px; /*Gör så att det blir 4 st kolumner*/
+          height: 500px; /*Styr höjden på själva div:en som innehåller alla paket*/
+          margin-top: 60px; /*Styr avständet från GTK-boxarna till FAQ-delen*/
+        
+        }
+      
+        [class^='goodtoknow']{ /*Anropar alla classer som innehåller "goodtoknow" och ger dom dessa egenskaper*/
+          display: grid;
+          align-items: center; 
+          justify-content: center;
+        }
+
+        .goodtoknow-1 h3, /*Ger alla rubriker tillhörande GTK större font*/
+        .goodtoknow-2 h3,
+        .goodtoknow-3 h3,
+        .goodtoknow-4 h3 {
+          font-size: 1.1em;
+        }
+
+        .questions { /* Gör så att "rubrik-rutan" till FAQ-delen blir 7000px bred vid 1350px skärm.*/
+          width: 700px;
+      }
+
+      .dropdown { /*Gör så att dropdown-menyn med frågorna blir bredare*/
+        width: 900px;
+       
+    }
+
+        .sok-ruta { /*Gör så att sökrutan förblir 1300px stor och centreras*/
+            align-items: center; 
+            justify-content: center;
+            width: 1300px;
+            margin-left: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+            margin-right: auto; /*Skapar lite utrymme på sidan av sökrutan*/
+           
+        }
+
+        .dropdown a:hover { /*Hover-effekt när man för musen över frågan (i FAQ). */ 
+          background-color: #F19C55;
+        }
+
+        .goodtoknow-container a:hover { /*Hover-effekt (opaciteten sjunker) när man för musen över GTK-box. */ 
+          opacity: 0.5;
+        }
+
+        .goodtoknow-container a:active { /*Gör så att det blir en opacitetseffekt när man klickar på GTK-bilden*/
+          opacity: 0.2;
+        }
+
+         
+      }
+
+
+  /*SLUT PÅ MADDES CSS OCH MADDES MEDIA QUERYS*/
+
+
+   
+    
+  label{ /*Stylar alla etiketter till bokningsformuläret*/
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1em;
+    color: #5b666b;
+  }
+     
+  select,
+  input{ /*stylar alla valbara fält i bokningsformuläret*/
+    text-indent: 1px; /*Drar in texten från ytterkanten*/
+    text-overflow: clip; /*Texten klipps av och anpassas efter omgivande element*/
+    width:160px;
+    height:50px;
+    border-radius: 10px;
+    background-color:rgb(239, 237, 234);
+    font-family : 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+    font-size: 1em;
+    border-style: none;
+  } 
+     
+    
+  h2{
+    padding: 30px;
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 1.2em;
+    text-align: center;
+    color: #5b666b;
+  }
+  
+  h3{
+    padding-left: 20px;
+    font-size: 1em;
+  }
+    
+  
+  .footer{
+    background-color: rgb(200, 191, 177);
+    width: 100%;
+    height: 400px;
+    text-decoration: none;
+    padding:5px;
+    margin-top: 5px;
+  }
+  .GridFooter{
+    display: inline-grid;
+    grid-gap: 7px;
+    grid-template-columns: 140px 140px; /*Ställer in storlken på kolumnerna*/
+    grid-template-rows: 40px 40px; /*Ställer in storlken på raderna*/
+    grid-auto-rows: 40px 40px;
+    grid-auto-columns: 140px 140px; 
+    flex: 1 0 auto;
+    list-style: none;
+    text-decoration: none;
+    width:100%;
+    align-items:center;
+    justify-content:center;
+    padding-left:5px;
+    padding-right: 5px; 
+  }
+  
+  .GridFooter a:active {
+    color: #ffffff; /* Feedback - gör så att länken blir orange när man klickar på den */
+  }
+  .VisitUs {
+    grid-row: 1; 
+    grid-column: 1;
+  }
+  .AboutUs {
+    grid-row: 1; 
+    grid-column: 2;
+  }
+  .ContactUs {
+    grid-row: 2; 
+    grid-column: 1;
+  }
+  .work {
+    grid-row: 2; 
+    grid-column: 2;
+  }  
+  .CustomerService {
+    grid-row: 3; 
+    grid-column: 1;
+  }
+  .CancelTrip {
+    grid-row: 3; 
+    grid-column: 2;
+  }
+  .policy {
+    grid-row: 4; 
+    grid-column: 1;
+  } 
+  .cookie {
+    grid-row: 4; 
+    grid-column: 2;
+  }
+  a{
+    text-decoration:none; /*tar bort strecket under länkarna till undersidorna i footern*/
+    color:#5b666b;      /*stylar färgen på länkarna till undersidorna i footern*/
+  } 
+  #vyer{ /*Stylar slogan */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align:center;
+    justify-content:center;
+    color:#5b666b;
+    padding-top: 40px;
+  }
+  .SocialMedia{ /*Stylar behållaren som innehåller Instagram och Facebook-ikonerna */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+  }
+  .footerimage { /*Stylar ikonerna med Instagram och Facebook som ligger i footern */
+    display: flex;
+    height: auto; 
+    width: 40px;
+    border-radius:20px;
+    padding: 15px;
+    margin: 0;
+  }
+  
+  .SocialMedia a:active {
+    opacity: 0.2;
+  }
+  
+
+
+
+
+  
+  /*MEDIA QUERYS från gemensam sida*/
+  
+  
+  @media screen and (min-width: 480px){
+      .LastItem{    /*Justerar storleken på Min-sida-ikonen*/
+          width: 20%;
+      }
+  }
+  
+  @media screen and (min-width: 640px) {
+    h1{
+      font-size:1.89em;
+    }
+    h2{
+      font-size:1.6em;
+    }
+  
+    h3{
+      font-size:1.3em;
+    }
+  
+  
+      .footerimage{    /*Justerar storleken på Instagram och Facebook-ikonen*/
+          max-width: 80%;
+      }
+    
+      LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+        width: 40%;
+    }
+  }
+  
+  @media screen and (min-width: 750px){
+    .GlobalNav, .NavList { /*Tar bort den globala nav:en då vi vill att den ska hopa upp i top-nav:en istället*/
+      display:none;
+    }
+    .TopNav{ /*Stylear den översta navigationen i mobilanpassningen*/
+      width: 100%;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      background-color: rgb(239, 237, 234); 
+      }
+      
+      .TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+          display: flex;
+          align-items: center;   
+          justify-content: space-between;
+          text-decoration: none; /* Tar bort streck under länk*/
+          color: #5b666b;
+          text-transform: uppercase;
+          font-size: 1em; 
+          width: 350px;
+          height: 80px;
+      }   
+      
+      .TopNav a:active{
+        color: #F19C55;
+      }
+  
+      .logo {    /*Justerar storleken på loggan-ikonen*/
+          width: 190px; /*Gör loggan 190px istället för 120px som grundkoden säger*/
+          padding-left: 20px; /*Skjuter in loggan lite från vänster*/
+      }    
+  
+  
+      .footer{
+        margin-top: 40px;
+      }
+      
+        .LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+          width: 50%;
+      }
+  }
+  
+  @media screen and (min-width: 1200px){ /*Skapar hover-effekter på länkarna vid 1200px och uppåt. 1200px = för att fånga upp de mindre skärmarna*/
+  
+      .TopNav a:hover { /*  Hover effekt länkarna i navigationen */
+        color:rgb(173, 201, 218);
+      }
+  
+      .TopNav a:active{
+        color: #F19C55;
+      }
+  
+      .TopNav img:hover {
+        opacity: 0.4; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dom */
+      }
+  
+      .TopNav img:active {
+        opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dom */
+      }
+  
+        
+      .GridFooter a:hover {
+        color: #ffffff; /* Feedback - Skapar hover effekt på länkarna i footern */
+      }
+      .GridFooter a:active {
+        color: rgb(239, 237, 234); /* Feedback - gör så att länken blir orange när man klickar på den */
+      }
+      
+      .SocialMedia a:hover {
+        opacity: 0.4;
+      }
+      .SocialMedia a:active {
+        opacity: 0.2;
+      }
+  
+  }
+  
+  @media screen and (min-width: 1350px){
+      
+         
+    .footer{
+      height: 350px;
+    }
+    .GridFooter{ /*Lägger länkarna i footern på rad istället för i sin tidigare grid*/
+      display: flex;
+      flex: 1 0 auto;
+      align-items:center;
+      justify-content:center;
+      padding: 30px;
+    }
+  
+    footer a {
+      padding: 25px; /*Skapar mellanrum mellan länkarna i footern*/
+      font-size: 1.2em; 
+    }
+    .SocialMedia a{
+      padding: 5px;
+    }
+  
+    .footerimage{
+      width: 75px;
+    }
+  
+    #vyer{ /*Skapar mellanrum mellan slogan och footern*/
+      padding-top: 20px;
+      font-size: 1.4em;
+    }
+  
+    .TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+      font-size: 1.4em; 
+   
+    }   
+  
+    .LastItem {    /*Justerar storleken på Min-sida-ikonen*/
+      width: 25%;
+    }
+    h1{
+      font-size:3.5em;
+    }
+    h2{
+      padding: 60px;
+      font-size: 2.1em;
+    }
+    h3{
+      font-size:1.4em;
+    }
+  
+  }
+       
+    
+    
+    
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

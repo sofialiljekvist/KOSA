@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOSA - Om Kroatien</title>
+    <link rel="stylesheet" href="sofia_css.css">
+</head>
+<body> <!--Gemensam kod-->
+    <a href="#MainContent" class="skip-to-main-content-link">Skip to main content</a>
+    <header>
+        <div class="TopNav"> 
+             <a class="LogoLink" href="index.html"> <img class="logo" src="logo.png" alt="Företagets logga"></a>
+             <a href="paket.html" class="TopList">Våra resor</a>
+             <a href="madde.html" class="TopList">Inför resan</a>
+             <a href="sofia.html" class="TopList">Om Kroatien</a>
+             <a href="estelle.html"> <img class="LastItem" src="person2.png" alt="Symbol av en person"></a> 
+        </div>
+         <nav class="GlobalNav">    
+                 <a href="paket.html" class="NavList">Våra resor</a>
+                 <a href="madde.html" class="NavList">Inför resan</a>
+                 <a href="sofia.html" class="NavList">Om Kroatien</a>
+         </nav>
+    </header>
+    <!--Egen kod-->
+    <div id="MainContent"> <!-- Används för att kunna lägga footern på rätt plats samt länka till huvudinnehåll-->
+        <h1>Om Kroatien</h1>
+        <p class="sofia">Upptäck Kroatien, din nästa drömdestination. 
+        Soliga stränder, historiska städer, UNESCO-skyddade platser och lokala matupplevelser - Kroatien erbjuder en unik blandning av skönhet och kultur. 
+        Som gjort för att skapa minnen för livet!</p>
+        <div class="content"> <!--Används för att centrera allt innehåll inom denna div oavsett skärmstorlek med hjälp av flexbox-->
+            <div class="omKroatien"> <!--Ska användas för att placera alla bilder i en grid-->
+                <div class="Kroatien-1"> <!--Alla bild-länkar placeras i varsin div med namn "Kroatien-" följt av en siffra för att kunna placeras inom griden i önskad ordning-->
+                    <a target="_self" href="PARK2.png"> 
+                        <img class="imgLink" src="PARK2.png" alt="bild-länk föreställande en av Kroatiens nationalparker med texten 'nationalparker' på">
+                    </a>
+                </div>
+                <div class="Kroatien-2">
+                    <a target="_self" href="FOOD.png">
+                        <img class="imgLink" src="FOOD.png" alt="bild-länk föreställande en Kroatisk maträtt med texten 'lokala smaker' på">
+                    </a>
+                </div>
+                <div class="Kroatien-3">
+                    <a target="_self" href="ZAGREB.png">
+                        <img class="imgLink" src="ZAGREB.png" alt="bild-länk föreställande Kroatiens huvudstad Zagreb med texten 'stadsliv' på">
+                    </a>
+                </div>
+                <div class="Kroatien-4">
+                    <a target="_self" href="ISLANDS.png">
+                        <img class="imgLink" src="ISLANDS.png" alt="bild-länk föreställande Kroatiens ö-landskap med texten 'ö-landskap' på">
+                    </a>
+                </div>
+                <div class="Kroatien-5">
+                    <a target="_self" href="BERG.png">
+                        <img class="imgLink" src="BERG.png" alt="bild-länk föreställande bergsområde i Kroatien med texten 'berg' på">
+                    </a>
+                </div>
+                <div class="Kroatien-6">
+                    <a target="_self" href="UNESCO.png">
+                        <img class="imgLink" src="UNESCO.png" alt="bild-länk föreställande staden Dubrovnik med texten 'unescos världsarv' på">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div> 
+        <!--Gemensam kod-->
+    <footer class="footer">
+        <ul class="GridFooter">
+            <li><a href="https://www.google.com/maps/place/Drottninggatan,+Stockholm/@59.3349583,18.0590356,18z/data=!4m15!1m8!3m7!1s0x465f9d671678d6b5:0x36db426378426473!2sDrottninggatan,+Stockholm!3b1!8m2!3d59.3349569!4d18.0603231!16s%2Fm%2F02pxvmq!3m5!1s0x465f9d671678d6b5:0x36db426378426473!8m2!3d59.3349569!4d18.0603231!16s%2Fm%2F02pxvmq?entry=ttu" class="VisitUs">Besök oss</a></li> 
+            <li><a href="" class="AboutUs">Om oss</a></li>
+            <li><a href="" class="ContactUs">Kontakta oss</a></li>
+            <li><a href="" class="work">Jobba hos oss</a></li>
+            <li><a href="" class="CustomerService">Kundservice</a></li>
+            <li><a href="" class="CancelTrip">Avbokningsvillkor</a></li>
+            <li><a href="" class="policy">Integritetspolicy</a></li>
+            <li><a href="" class="cookies">Cookies</a></li>
+        </ul>
+
+        <div class="SocialMedia">    
+            <a href="www.instagram.com"><img class="footerimage" src="insta.jpg" alt="symobl för instagram"> </a>
+           <a href="www.facebook.com"> <img class="footerimage" src="facebook2.jpeg" alt="symbol för facebook"></a>
+        </div>
+
+        <p id="vyer"> KOSA - Mot vida vyer </p>
+    </footer>
+</body>
+</html>

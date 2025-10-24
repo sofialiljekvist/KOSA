@@ -1,0 +1,562 @@
+body{ /*Stylar body-elementet, bakgrundsbild, layout och typsnitt på hela webbplatsen*/
+  background-color: rgb(239, 237, 234);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1em;
+  padding-top: 50px; /*Gör så att man "trycker ner" Kroatien-bilden så att denna inte hamnar
+  "under/bakom" TopNav och GlobalNav som ligger fast i överkant*/ 
+
+}
+
+.skip-to-main-content-link { /*Denna kod syftar till att göra länken som tar användaren till sidans huvudinnehåll synlig då den är i fokus. Vi lyckas få länken att fungera vid användning av endast tangentbord, men vi lyckas inte få länken att bli synlig.*/
+  position: absolute;
+  z-index: 4000;
+  margin-left:50%; 
+  padding: 15px;
+  background-color: black; 
+  color: white; 
+  top: 60px;
+  font-size: 1em;
+  opacity: 0;
+  
+}
+
+.skip-to-main-content-link a:focus {
+  opacity: 1;
+}
+
+
+.TopNav{ /*Stylear den översta navigationen (den med loggan och Min-sida) i mobilanpassningen*/
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: rgb(173, 201, 218);
+  position: fixed;
+  top: 0;
+  z-index: 2000;
+  }
+
+  .TopNav img:active {
+    opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dom */
+  }
+
+  #buttonE:active{ /*Ger respons till användaren genom att när man klickar på knappen blir ljusare när man klickar*/
+opacity: 0.2;
+  }
+
+
+.GlobalNav{ /*Stylear den globala navigationen (den med länkarna)*/
+  background-color: rgb(239, 237, 234);
+  width: 100%;
+  display: flex;
+  align-items: center;   
+  justify-content: center;
+  padding-bottom: 10px; /*Påverkar "höjden" på vår globala nav*/
+  padding-top: 10px;
+  gap: 13px; /* Skapar utrymme mellan knapparna */  
+  position: fixed;
+  top: 60px;
+  z-index: 1000;
+  }
+
+  .GlobalNav a:active {
+    background-color: #F19C55; /* Feedback - gör så att länken blir orange när man klickar på den */
+  }
+  
+.NavList { /*Används för att styla länkarna i den Globala navigationen*/
+  display: flex;
+  align-items: center;   
+  justify-content: center;
+  text-decoration: none; /* Tar bort streck under länk*/
+  color: white;
+  background-color: rgb(200, 191, 177);
+  text-transform: uppercase;
+  padding: 20px 30px; 
+  border-radius: 15px; /* Styr hörnen på button */
+  font-size: 0.9em; 
+  width: 45px;
+  height: 35px;
+}
+
+.TopList{
+  display: none;
+}
+.logo{ /*Anger egenskaper för loggan och ikonen för "min sida"*/
+  display: flex;
+  height: auto; 
+  width:120px; /*Styr storleken på Kosa-loggan*/
+  padding-left: 10px; /*Flyttar in loggan lite från vänsterkanten*/
+}
+
+
+#buttonE{  /*ESTELLE - Logga ut knappen uppe i högra hörnet */
+  display: flex;
+  height: auto; /*43px*/
+  background-color: #F19C55;
+  color: #333;
+  width: 110px; /*Styr bredden på knappen */
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  border-radius: 100px;
+  border-style: none;
+  margin-left: 120px;
+  font-size:15px;
+  text-align:center;
+  padding: 10px 22px;
+  padding-top:10px;
+  padding-left:30px;
+  padding-bottom:10px;
+}
+
+
+#MainContent{ /*Styr layouten för innehållet inom vårt main content?*/
+  flex: 1 0 auto;
+  padding-top: 100px; /*Flyttar ner kroatien-bilden nedanför den fasta top- och Globalnav.*/
+}
+
+h1{
+  padding: 30px;
+  font-weight: normal;
+  text-transform: uppercase;
+  font-size: 1.8em;
+  text-align: center;
+}
+
+
+.paket-1,
+.paket-2,
+.paket-3,
+.paket-4 {
+  margin-top:4px;
+  padding-bottom: 10px;
+  border-radius:20px;
+  height:200px;
+    
+
+  
+}
+
+
+.ImagePaket{ /*bilderna till paketen*/
+  width: 100%;
+  height: 100%;
+  padding-bottom:5px;
+  border-radius:20px;
+ 
+}
+.ImagePaket:active{
+  opacity: 0.2;
+    }
+
+ 
+  
+.footer{
+      background-color: rgb(200, 191, 177);
+      width: 100%;
+      height: 400px;
+      text-decoration: none;
+      padding:5px;
+      margin-top: 5px;
+      
+  }
+
+.GridFooter{
+      display: inline-grid;
+      grid-gap: 7px;
+      grid-template-columns: 140px 140px; /*Ställer in storlken på kolumnerna*/
+      grid-template-rows: 40px 40px; /*Ställer in storlken på raderna*/
+      grid-auto-rows: 40px 40px;
+      grid-auto-columns: 140px 140px; 
+      flex: 1 0 auto;
+      list-style: none;
+      text-decoration: none;
+      width:100%;
+      align-items:center;
+      justify-content:center;
+      padding-left:5px;
+      padding-right: 5px; 
+  }
+  .GridFooter a:active {
+    color: #ffffff; /* Feedback - gör så att länken blir orange när man klickar på den */
+  }
+
+.VisitUs {
+      grid-row: 1; 
+      grid-column: 1;
+  }
+
+.AboutUs {
+      grid-row: 1; 
+      grid-column: 2;
+  }
+
+.ContactUs {
+      grid-row: 2; 
+      grid-column: 1;
+  }
+
+.work {
+      grid-row: 2; 
+      grid-column: 2;
+  }  
+  
+.CustomerService {
+      grid-row: 3; 
+      grid-column: 1;
+  }
+
+.CancelTrip {
+      grid-row: 3; 
+      grid-column: 2;
+  }
+  
+.policy {
+      grid-row: 4; 
+      grid-column: 1;
+  } 
+
+.cookie {
+      grid-row: 4; 
+      grid-column: 2;
+  }
+
+a{
+      text-decoration:none; /*tar bort strecket under länkarna till undersidorna i footern*/
+      color:#5b666b;      /*stylar färgen på länkarna till undersidorna i footern*/
+  }
+    
+#vyer{ /*Stylar slogan */
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      text-align:center;
+      justify-content:center;
+      color:#5b666b;
+  }
+
+  .SocialMedia{ /*Stylar behållaren som innehåller Instagram och Facebook-ikonerna */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+  }
+
+.footerimage { /*Stylar ikonerna med Instagram och Facebook som ligger i footern */
+      display: flex;
+      height: auto; 
+      width: 40px;
+      border-radius:20px;
+      padding: 15px;
+      margin: 0;
+   
+  }
+
+  .SocialMedia a:active {
+    opacity: 0.2;
+    
+  }
+
+
+
+
+
+/*MEDIA QUERYS*/
+
+@media screen and (min-width: 480px) {
+  #buttonE{
+      
+  margin-right:30px;
+  }
+ .TopNav{
+  justify-content:space-between;
+ }
+}
+
+
+
+@media screen and (min-width: 640px) {
+
+  #buttonE{   
+    margin-left: 55%;
+    width:110px;
+  }
+
+  h1{
+    padding-top:20px;
+  }
+  .footerimage{    /*Justerar storleken på Instagram och Facebook-ikonen*/
+    max-width: 80%;
+}
+
+
+  .paketresor { /*Sätter grundinställningarna för div:en som innehåller alla olika paket*/
+      display: inline-grid;
+      grid-gap: 10px;
+      grid-template-rows: 250px 250px ;
+      grid-template-columns: 300px 300px ;
+      
+  }
+  [class^='paket']{ /*Anropar alla classer som innehåller "paket" och ger dom dessa egenskaper*/
+      display: grid;
+      align-items: center;
+      justify-content: center;
+      /*outline: 3px dashed #f90;*/
+      font-size: 1em;
+      color: #333;
+      
+  }
+
+  .footerimage{    /*Justerar storleken på Instagram och Facebook-ikonen*/
+    max-width: 80%;
+}
+   
+}
+
+@media screen and (min-width: 750px){
+
+  #buttonE{
+
+    margin-left:1px;
+    width:120px;
+   
+  }
+
+  
+
+.GlobalNav, .NavList { /*Tar bort den globala nav:en då vi vill att den ska hopa upp i top-nav:en istället*/
+  display:none;
+}
+.TopNav{ /*Stylear den översta navigationen i mobilanpassningen*/
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  background-color: rgb(239, 237, 234); 
+  }
+  
+  .TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+      display: flex;
+      align-items: center;   
+      justify-content: space-between;
+      text-decoration: none; /* Tar bort streck under länk*/
+      color: #5b666b;
+      text-transform: uppercase;
+      font-size: 1em; 
+      width: 150px;
+      height: 50px;
+      
+  }   
+
+  .logo {    /*Justerar storleken på loggan-ikonen*/
+      width: 190px; /*Gör loggan 190px istället för 120px som grundkoden säger*/
+      padding-left: 20px; /*Skjuter in loggan lite från vänster*/
+  }       
+
+  #sidor {
+
+    height:50px;
+    width:100%;
+    background-color: rgb(173, 201, 218);
+    text-align: center;
+    margin-bottom:20px;
+    padding-bottom:20px;
+    
+
+  }
+
+  .footer{
+    margin-top: 40px;
+  }
+  
+
+
+}
+
+
+@media screen and (min-width: 1200px){ /*Skapar hover-effekter på länkarna vid 1200px och uppåt. 1200px = för att fånga upp de mindre skärmarna*/
+
+  .TopNav a:hover { /*  Hover effekt länkarna i navigationen */
+    color:rgb(173, 201, 218);
+  }
+
+  .TopNav a:active{
+    color: #F19C55;
+  }
+
+  .TopNav img:hover {
+    opacity: 0.4; /* Feedback - gör så att Min sida och loggon blir ljusare när man hovrar på dem */
+  }
+
+  .TopNav img:active {
+    opacity: 0.2; /* Feedback - gör så att Min sida och loggon blir ljusare när man klickar på dem */
+  }
+
+
+  .ImagePaket:hover {
+    opacity: 0.2; /* Feedback - gör så att Mina paket blir ljusare när man hovrar över dem */
+  }
+
+  
+  .ImagePaket:active {
+    opacity: 0.5; /* Feedback - gör så att Mina paket blir ljusare när man klickar på dem */
+  }
+
+
+  #buttonE:hover { /* Feedback- Hover effekt på logga ut knappen */
+    opacity: 0.2;
+    color:#333 ;
+  }
+ 
+  #buttonE:active {
+    background-color: white; /* Feedback - gör så att logga ut knappen ger feedback på att man klickat på den*/
+  }
+
+  #buttonE{
+
+   width:120px;
+  }
+
+  .GridFooter a:hover {
+    color: #ffffff; /* Feedback - Skapar hover effekt på länkarna i footern */
+  }
+  .GridFooter a:active {
+    color: rgb(239, 237, 234); /* Feedback - gör så att länken blir orange när man klickar på den */
+  }
+  
+  .SocialMedia a:hover {
+    opacity: 0.4;
+  }
+  .SocialMedia a:active {
+    opacity: 0.2;
+  }
+
+}
+
+@media screen and (min-width: 1350px){
+  
+  .paketresor{
+    margin-top:50px;
+  }
+
+  #sidor {
+
+    height:50px;
+    width:100%;
+    background-color: rgb(173, 201, 218);
+    text-align: center;
+    margin-bottom:20px;
+    padding-bottom:20px;
+    
+  }
+  h1{
+      font-size:2.3em;
+      padding-top:15px;
+  }
+h2{
+  padding: 20px;
+  font-size: 1.5em;
+}
+  .booking{ /*Ändrar bokningsdelen från en grid till en flex så att allt hamnar på en och samma rad*/
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px; /*styr avståndet till ytterkant*/
+      padding-top: 20px;/*styr avståndet i överkant */
+  }
+  .airport, /*Ändrar storleken på alla bokningsfält */
+  .package,
+  .travelers,
+  .children,
+  .DateDepature,
+  .search{
+      width: 240px;
+      height: 80px;
+  }
+
+  .button{ /*Stylear om SÖK RESA-knappen*/
+      width: 250px;
+      margin-top: 11px;
+  }   
+
+
+  
+.paketresor { /* Gör att paketen går från att vara 2 på rad till att bli fyra på rad.*/
+  display: inline-grid; 
+  grid-template-columns: 300px 300px 300px 300px; /*Gör så att det blir 4 st kolumner*/
+  height: 400px; /*Styr höjden på själva div:en som innehåller alla paket*/
+  padding-top:50px;
+}
+
+[class^='paket']{ /*Anropar alla classer som innehåller "paket" och ger dom dessa egenskaper*/
+  display: grid;
+  align-items: center; 
+  justify-content: center;
+}
+.footer{
+  height: 350px;
+}
+.GridFooter{ /*Lägger länkarna i footern på rad istället för i sin tidigare grid*/
+  display: flex;
+  flex: 1 0 auto;
+  align-items:center;
+  justify-content:center;
+  padding: 30px;
+}
+
+footer a {
+  padding: 25px; /*Skapar mellanrum mellan länkarna i footern*/
+  font-size: 1.2em; 
+}
+
+#vyer{ /*Skapar mellanrum mellan slogan och footern*/
+  padding-top: 20px;
+  font-size: 1.4em;
+}
+
+footer a {
+  padding: 25px; /*Skapar mellanrum mellan länkarna i footern*/
+  font-size: 1.2em; 
+}
+.SocialMedia a{
+  padding: 5px;
+}
+
+.footerimage{
+  width: 50px;
+}
+
+#vyer{ /*Skapar mellanrum mellan slogan och footern*/
+  padding-top: 20px;
+  font-size: 1.4em;
+}
+
+.TopList { /*Stylar länkarna i top-naven (som tidigare låg i global-nav*/
+  font-size: 1.4em; 
+
+}   
+
+}
+   
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
